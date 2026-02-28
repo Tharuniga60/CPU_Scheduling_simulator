@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Algorithms - CPU Scheduling Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="leaf leaf-1"></div>
+        <div class="leaf leaf-2"></div>
+        <div class="leaf leaf-3"></div>
+        <div class="leaf leaf-4"></div>
+        <div class="leaf leaf-5"></div>
+    </div>
+
+    <div class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🌿</span>
+                <span>CPU Scheduler</span>
+            </div>
+            <div class="nav-right">
+                <button class="btn-back" onclick="navigateTo('dashboard.html')">← Back</button>
+                <button class="btn-logout" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="algorithm-page">
+            <div class="algo-header">
+                <h1>Compare All Algorithms</h1>
+                <p>Run all four scheduling algorithms on the same input and compare performance</p>
+            </div>
+
+            <div class="algo-content">
+                <div class="input-section">
+                    <h2>Simulation Input</h2>
+                    <form id="compareForm">
+                        <div class="process-input">
+                            <div class="input-label">Number of Processes</div>
+                            <input type="number" id="numProcesses" min="1" max="10" value="3" onchange="generateProcessInputs('compare')">
+                        </div>
+
+                        <div id="processInputs" class="process-inputs-container"></div>
+
+                        <div class="process-input">
+                            <div class="input-label">Time Quantum for RR (ms)</div>
+                            <input type="number" id="timeQuantum" min="1" max="50" value="4">
+                        </div>
+
+                        <div class="button-group">
+                            <button type="button" class="btn btn-primary" onclick="compareAllAlgorithms()">Compare All</button>
+                            <button type="button" class="btn btn-secondary" onclick="resetComparison()">Reset</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="comparison-results" id="results" style="display: none;">
+                    <h2>Comparison Results</h2>
+
+                    <div class="comparison-table-section">
+                        <table class="comparison-table">
+                            <thead>
+                                <tr>
+                                    <th>Algorithm</th>
+                                    <th>Avg Waiting Time</th>
+                                    <th>Avg Turnaround Time</th>
+                                    <th>CPU Utilization</th>
+                                </tr>
+                            </thead>
+                            <tbody id="comparisonTable"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="best-algorithm" id="bestAlgo"></div>
+
+                    <div class="gantt-comparison">
+                        <h3>Gantt Charts Comparison</h3>
+                        <div class="gantt-grid">
+                            <div class="gantt-item">
+                                <h4>FCFS</h4>
+                                <div class="gantt-chart" id="ganttFCFS"></div>
+                            </div>
+                            <div class="gantt-item">
+                                <h4>SJF</h4>
+                                <div class="gantt-chart" id="ganttSJF"></div>
+                            </div>
+                            <div class="gantt-item">
+                                <h4>SRTF</h4>
+                                <div class="gantt-chart" id="ganttSRTF"></div>
+                            </div>
+                            <div class="gantt-item">
+                                <h4>Round Robin</h4>
+                                <div class="gantt-chart" id="ganttRR"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analysis-section">
+                        <h3>📊 Detailed Analysis</h3>
+                        <div id="analysis" class="analysis-content"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>📚 Algorithm Comparison Guide</h3>
+                <p>When comparing scheduling algorithms, consider:</p>
+                <ul>
+                    <li><strong>Average Waiting Time:</strong> Lower is better. Measures process fairness and user experience.</li>
+                    <li><strong>Average Turnaround Time:</strong> Lower is better. Measures total time from arrival to completion.</li>
+                    <li><strong>CPU Utilization:</strong> Higher is better. Shows how efficiently the CPU is being used.</li>
+                    <li><strong>Context Switching:</strong> Preemptive algorithms have more switches, causing overhead.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        checkAuth();
+        generateProcessInputs('compare');
+    </script>
+</body>
+</html>

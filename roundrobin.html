@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Round Robin - CPU Scheduling Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="leaf leaf-1"></div>
+        <div class="leaf leaf-2"></div>
+        <div class="leaf leaf-3"></div>
+        <div class="leaf leaf-4"></div>
+        <div class="leaf leaf-5"></div>
+    </div>
+
+    <div class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🌿</span>
+                <span>CPU Scheduler</span>
+            </div>
+            <div class="nav-right">
+                <button class="btn-back" onclick="navigateTo('dashboard.html')">← Back</button>
+                <button class="btn-logout" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="algorithm-page">
+            <div class="algo-header">
+                <h1>Round Robin (RR)</h1>
+                <p>Fair scheduling algorithm - each process gets a fixed time quantum</p>
+            </div>
+
+            <div class="algo-content">
+                <div class="input-section">
+                    <h2>Simulation Input</h2>
+                    <form id="rrForm">
+                        <div class="process-input">
+                            <div class="input-label">Number of Processes</div>
+                            <input type="number" id="numProcesses" min="1" max="10" value="3" onchange="generateProcessInputs('rr')">
+                        </div>
+
+                        <div id="processInputs" class="process-inputs-container"></div>
+
+                        <div class="process-input">
+                            <div class="input-label">Time Quantum (ms)</div>
+                            <input type="number" id="timeQuantum" min="1" max="50" value="4">
+                        </div>
+
+                        <div class="button-group">
+                            <button type="button" class="btn btn-primary" onclick="calculateRR()">Calculate</button>
+                            <button type="button" class="btn btn-secondary" onclick="resetRR()">Reset</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="results-section" id="results" style="display: none;">
+                    <h2>Simulation Results</h2>
+
+                    <div class="gantt-section">
+                        <h3>Gantt Chart</h3>
+                        <div class="gantt-chart" id="ganttChart"></div>
+                    </div>
+
+                    <div class="metrics-section">
+                        <div class="metric-card">
+                            <div class="metric-label">Average Waiting Time (AWT)</div>
+                            <div class="metric-value" id="awt">0</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Average Turnaround Time (ATT)</div>
+                            <div class="metric-value" id="att">0</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">CPU Utilization</div>
+                            <div class="metric-value" id="utilization">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="table-section">
+                        <h3>Process Details</h3>
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Process</th>
+                                    <th>Arrival Time</th>
+                                    <th>Burst Time</th>
+                                    <th>Start Time</th>
+                                    <th>Completion Time</th>
+                                    <th>Turnaround Time</th>
+                                    <th>Waiting Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>📖 About Round Robin</h3>
+                <p>Round Robin is a preemptive scheduling algorithm designed to ensure fairness. Each process is assigned a fixed time quantum (time slice). If a process doesn't complete within its time quantum, it is preempted and moved to the back of the ready queue.</p>
+                <h4>Characteristics:</h4>
+                <ul>
+                    <li>✅ Fair CPU time distribution</li>
+                    <li>✅ Good for interactive systems</li>
+                    <li>✅ No starvation</li>
+                    <li>❌ Higher average waiting time than optimal</li>
+                    <li>❌ Performance depends on time quantum</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        checkAuth();
+        generateProcessInputs('rr');
+    </script>
+</body>
+</html>

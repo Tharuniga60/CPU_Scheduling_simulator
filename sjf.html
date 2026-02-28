@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SJF - CPU Scheduling Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="leaf leaf-1"></div>
+        <div class="leaf leaf-2"></div>
+        <div class="leaf leaf-3"></div>
+        <div class="leaf leaf-4"></div>
+        <div class="leaf leaf-5"></div>
+    </div>
+
+    <div class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🌿</span>
+                <span>CPU Scheduler</span>
+            </div>
+            <div class="nav-right">
+                <button class="btn-back" onclick="navigateTo('dashboard.html')">← Back</button>
+                <button class="btn-logout" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="algorithm-page">
+            <div class="algo-header">
+                <h1>Shortest Job First (SJF)</h1>
+                <p>Non-preemptive scheduling - process with shortest burst time is executed next</p>
+            </div>
+
+            <div class="algo-content">
+                <div class="input-section">
+                    <h2>Simulation Input</h2>
+                    <form id="sjfForm">
+                        <div class="process-input">
+                            <div class="input-label">Number of Processes</div>
+                            <input type="number" id="numProcesses" min="1" max="10" value="3" onchange="generateProcessInputs('sjf')">
+                        </div>
+
+                        <div id="processInputs" class="process-inputs-container"></div>
+
+                        <div class="button-group">
+                            <button type="button" class="btn btn-primary" onclick="calculateSJF()">Calculate</button>
+                            <button type="button" class="btn btn-secondary" onclick="resetSJF()">Reset</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="results-section" id="results" style="display: none;">
+                    <h2>Simulation Results</h2>
+
+                    <div class="gantt-section">
+                        <h3>Gantt Chart</h3>
+                        <div class="gantt-chart" id="ganttChart"></div>
+                    </div>
+
+                    <div class="metrics-section">
+                        <div class="metric-card">
+                            <div class="metric-label">Average Waiting Time (AWT)</div>
+                            <div class="metric-value" id="awt">0</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Average Turnaround Time (ATT)</div>
+                            <div class="metric-value" id="att">0</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">CPU Utilization</div>
+                            <div class="metric-value" id="utilization">0%</div>
+                        </div>
+                    </div>
+
+                    <div class="table-section">
+                        <h3>Process Details</h3>
+                        <table class="results-table">
+                            <thead>
+                                <tr>
+                                    <th>Process</th>
+                                    <th>Arrival Time</th>
+                                    <th>Burst Time</th>
+                                    <th>Start Time</th>
+                                    <th>Completion Time</th>
+                                    <th>Turnaround Time</th>
+                                    <th>Waiting Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>📖 About SJF (Non-Preemptive)</h3>
+                <p>Shortest Job First is also called Shortest Job Scheduling. This algorithm schedules the process with the smallest burst time next. It is non-preemptive, which means once a process starts, it executes until completion.</p>
+                <h4>Characteristics:</h4>
+                <ul>
+                    <li>✅ Minimizes average waiting time</li>
+                    <li>✅ Optimal for non-preemptive scheduling</li>
+                    <li>❌ Can cause starvation for longer jobs</li>
+                    <li>❌ Requires knowing burst time in advance</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        checkAuth();
+        generateProcessInputs('sjf');
+    </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Scheduling Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="leaf leaf-1"></div>
+        <div class="leaf leaf-2"></div>
+        <div class="leaf leaf-3"></div>
+        <div class="leaf leaf-4"></div>
+        <div class="leaf leaf-5"></div>
+    </div>
+
+    <div class="container">
+        <div class="landing-page">
+            <div class="hero-section">
+                <div class="logo-icon">🌿</div>
+                <h1>CPU Scheduling Simulator</h1>
+                <p>Master the art of process scheduling with interactive visualization of classical CPU scheduling algorithms</p>
+                
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <span>📊</span>
+                        <span>Visual Gantt Charts</span>
+                    </div>
+                    <div class="feature-item">
+                        <span>⚙️</span>
+                        <span>4 Core Algorithms</span>
+                    </div>
+                    <div class="feature-item">
+                        <span>📈</span>
+                        <span>Algorithm Comparison</span>
+                    </div>
+                    <div class="feature-item">
+                        <span>💡</span>
+                        <span>Real-time Analysis</span>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="navigateTo('signup.html')">Get Started</button>
+                    <button class="btn btn-secondary" onclick="navigateTo('login.html')">Sign In</button>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2>About CPU Scheduling</h2>
+                <p>CPU scheduling is a fundamental concept in operating systems that determines the order in which processes are executed. This simulator demonstrates four classic algorithms:</p>
+                
+                <div class="algo-preview">
+                    <div class="algo-card">
+                        <h3>FCFS</h3>
+                        <p>First Come First Served: Simplest algorithm, no preemption</p>
+                    </div>
+                    <div class="algo-card">
+                        <h3>SJF</h3>
+                        <p>Shortest Job First: Non-preemptive, minimizes waiting time</p>
+                    </div>
+                    <div class="algo-card">
+                        <h3>SRTF</h3>
+                        <p>Shortest Remaining Time First: Preemptive version of SJF</p>
+                    </div>
+                    <div class="algo-card">
+                        <h3>RR</h3>
+                        <p>Round Robin: Fair scheduling with time quantum</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

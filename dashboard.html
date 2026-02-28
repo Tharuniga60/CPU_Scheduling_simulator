@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CPU Scheduling Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="leaf leaf-1"></div>
+        <div class="leaf leaf-2"></div>
+        <div class="leaf leaf-3"></div>
+        <div class="leaf leaf-4"></div>
+        <div class="leaf leaf-5"></div>
+    </div>
+
+    <div class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🌿</span>
+                <span>CPU Scheduler</span>
+            </div>
+            <div class="nav-right">
+                <span id="userDisplay" class="user-display"></span>
+                <button class="btn-logout" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="dashboard-page">
+            <div class="dashboard-header">
+                <h1>CPU Scheduling Algorithms</h1>
+                <p>Choose an algorithm to simulate and analyze process scheduling</p>
+            </div>
+
+            <div class="algorithms-grid">
+                <div class="algo-card-large" onclick="navigateTo('fcfs.html')">
+                    <div class="card-number">1</div>
+                    <h2>FCFS</h2>
+                    <p>First Come<br>First Served</p>
+                    <div class="card-desc">Simple FIFO scheduling</div>
+                    <button class="btn btn-card">Start Simulation →</button>
+                </div>
+
+                <div class="algo-card-large" onclick="navigateTo('sjf.html')">
+                    <div class="card-number">2</div>
+                    <h2>SJF</h2>
+                    <p>Shortest Job<br>First</p>
+                    <div class="card-desc">Non-preemptive scheduling</div>
+                    <button class="btn btn-card">Start Simulation →</button>
+                </div>
+
+                <div class="algo-card-large" onclick="navigateTo('srtf.html')">
+                    <div class="card-number">3</div>
+                    <h2>SRTF</h2>
+                    <p>Shortest Remaining<br>Time First</p>
+                    <div class="card-desc">Preemptive scheduling</div>
+                    <button class="btn btn-card">Start Simulation →</button>
+                </div>
+
+                <div class="algo-card-large" onclick="navigateTo('roundrobin.html')">
+                    <div class="card-number">4</div>
+                    <h2>Round Robin</h2>
+                    <p>Time Quantum<br>Based</p>
+                    <div class="card-desc">Fair scheduling algorithm</div>
+                    <button class="btn btn-card">Start Simulation →</button>
+                </div>
+            </div>
+
+            <div class="compare-section">
+                <button class="btn btn-compare" onclick="navigateTo('compare.html')">
+                    📊 Compare All Algorithms
+                </button>
+            </div>
+
+            <div class="info-section dashboard-info">
+                <h3>📚 Algorithm Overview</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h4>FCFS - First Come First Served</h4>
+                        <p>Processes are executed in the order they arrive. Simple but can lead to high average waiting time if a long process arrives first.</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>SJF - Shortest Job First</h4>
+                        <p>Selects the process with the smallest burst time next. Non-preemptive, so allows a process to complete once started. Optimal for minimizing waiting time.</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>SRTF - Shortest Remaining Time First</h4>
+                        <p>Preemptive version of SJF. Can interrupt a running process if a shorter job arrives. Ensures shortest jobs complete first.</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Round Robin</h4>
+                        <p>Each process gets a fixed time quantum (time slice). Fair distribution of CPU time. Good for interactive systems and ensuring no process starves.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        checkAuth();
+        displayUsername();
+    </script>
+</body>
+</html>
